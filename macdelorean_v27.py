@@ -227,10 +227,12 @@ st.markdown("""
 
 
 # ==============================================================================
-# 1. UNIVERSO DE ACTIVOS — 29 índices · 1598 tickers únicos
+# 1. UNIVERSO DE ACTIVOS — 29 índices · 1581 tickers únicos
 #    Revisado 27/09/2026: composición actual de Dow, Nasdaq-100, DAX, MDAX, IBEX, CAC, FTSE 100,
 #    SMI y FTSE MIB. Fuera los valores que ya no cotizan; símbolos renombrados corregidos
 #    (BK→BNY, MMC→MRSH, EQR/AVB→VMRK, PKI→RVTY, IDEX→IEX, DAQO→DQ, CHK→EXE, ROG→ROP, AXA→CS).
+#    Limpieza 09/10/2026: los 78 que fallaron en el escaneo real (SBF 120 con símbolos corregidos,
+#    small caps españolas nuevas, ADRs japoneses y ETFs cerrados fuera).
 # ==============================================================================
 
 UNIVERSO = {
@@ -321,10 +323,11 @@ UNIVERSO = {
         "SAN.MC","SCYR.MC","SLR.MC","TEF.MC","UNI.MC",
     ],
 
-    '🇪🇸 BME GROWTH (Small Caps España)': [
-        "OHLA.MC","MDF.MC","CASH.MC","ERIZ.MC","CLNX.MC","ENAV.MC","ALNT.MC","BAIN.MC","DGRN.MC","ECR.MC",
-        "ELEX.MC","FLUI.MC","HERN.MC","HGT.MC","LABE.MC","LFDS.MC","MDLN.MC","MEHR.MC","MENT.MC","MXOC.MC",
-        "MYMD.MC","NMAS.MC","NRGY.MC","NTGY.MC","ORYC.MC","PBIT.MC","PCAS.MC","PRTC.MC","RLIA.MC",
+    '🇪🇸 SMALL CAPS ESPAÑA (Continuo + BME Growth)': [
+        "OHLA.MC","MDF.MC","CASH.MC","ALNT.MC","ECR.MC","RLIA.MC","ALM.MC","CIE.MC","GEST.MC","VID.MC",
+        "VIS.MC","EBRO.MC","FAE.MC","PSG.MC","TRE.MC","TUB.MC","TRG.MC","ENC.MC","NEA.MC","GRE.MC",
+        "ATRY.MC","LDA.MC","A3M.MC","DOM.MC","AMP.MC","AZK.MC","PRS.MC","CAF.MC","TLGO.MC","HOME.MC",
+        "MVC.MC","R4.MC","FACE.MC","LLN.MC","IZER.MC","GIGA.MC",
     ],
 
     '🇫🇷 CAC 40 COMPLETO': [
@@ -335,11 +338,11 @@ UNIVERSO = {
     ],
 
     '🇫🇷 SBF 120 FRANCIA (Mid Caps)': [
-        "ABCA.PA","ALSTOM.PA","AMUN.PA","APAM.PA","ATOS.PA","BIC.PA","BIGBEN.PA","BIM.PA","BNB.PA","CHSR.PA",
-        "CNP.PA","COFA.PA","DBG.PA","DEC.PA","FNAC.PA","GAM.PA","GTT.PA","HLO.PA","IDP.PA","ILD.PA",
-        "IMVD.PA","INEA.PA","IPSO.PA","JCDECAUX.PA","KOF.PA","LACR.PA","LDL.PA","LI.PA","LOUP.PA","MANU.PA",
-        "MCPHY.PA","MEDCL.PA","MF.PA","MGDYN.PA","NEXANS.PA","NXI.PA","OPM.PA","OREGE.PA","PKGD.PA","PLXS.PA",
-        "RBAL.PA","REMY.PA","SAFT.PA","SBMO.PA","SCOR.PA","SEB.PA","SESG.PA","SPIE.PA","TITAN.PA",
+        "ABCA.PA","ALO.PA","AMUN.PA","APAM.AS","ATO.PA","BB.PA","BIM.PA","CHSR.PA","COFA.PA","DBG.PA",
+        "DEC.PA","FNAC.PA","GAM.PA","GTT.PA","INEA.PA","IPS.PA","KOF.PA","LACR.PA","LI.PA","LOUP.PA",
+        "MEDCL.PA","MF.PA","NEX.PA","NXI.PA","OPM.PA","OREGE.PA","RCO.PA","SBMO.AS","SCR.PA","SK.PA",
+        "SESG.PA","SPIE.PA","SOP.PA","RXL.PA","ELIS.PA","GET.PA","FGR.PA","RUI.PA","VK.PA","NK.PA",
+        "IPN.PA","TFI.PA","GFC.PA","COV.PA","ERA.PA","FR.PA","FRVIA.PA","SW.PA","WLN.PA",
     ],
 
     '🇬🇧 FTSE 100 COMPLETO': [
@@ -359,20 +362,18 @@ UNIVERSO = {
         "NOVN.SW","ROP.SW","NESN.SW","ABBN.SW","UBSG.SW","CFR.SW","ZURN.SW","HOLN.SW","SREN.SW","LONN.SW",
         "SCMN.SW","GIVN.SW","ALC.SW","SIKA.SW","AMRZ.SW","SLHN.SW","KNIN.SW","GEBN.SW","PGHN.SW","LOGN.SW",
         "SOON.SW","UHR.SW","BAER.SW","SGSN.SW","STMN.SW","TEMN.SW","ADEN.SW","BARN.SW","BKW.SW","BCGE.SW",
-        "BNR.SW","CMBN.SW","DKSH.SW","EMSN.SW","FHZN.SW","GALE.SW","GALN.SW","GAM.SW","GF.SW","HUBN.SW",
-        "IMPN.SW","KOMN.SW","LHN.SW","LISN.SW","MBTN.SW","METN.SW","MOZN.SW","SAND.SW","SCHP.SW","SCHN.SW",
-        "SDZ.SW","SFZN.SW","SQN.SW","SUN.SW","SWON.SW","TECN.SW","VACN.SW","VATN.SW","VONN.SW","VZN.SW",
-        "ZEHN.SW","BKWB.SW",
+        "BNR.SW","CMBN.SW","DKSH.SW","EMSN.SW","FHZN.SW","GALE.SW","GAM.SW","GF.SW","HUBN.SW","IMPN.SW",
+        "KOMN.SW","LISN.SW","METN.SW","MOZN.SW","SCHP.SW","SCHN.SW","SDZ.SW","SFZN.SW","SQN.SW","SUN.SW",
+        "SWON.SW","TECN.SW","VACN.SW","VATN.SW","VONN.SW","VZN.SW","ZEHN.SW",
     ],
 
     '🌍 EMERGING MARKETS — ETFs': [
         "EEM","VWO","IEMG","SCHE","SPEM","DEM","EMXC","EDC","FXI","MCHI",
-        "ASHR","KWEB","CQQQ","YINN","CHIQ","CHIX","EWZ","EWW","EWY","EWT",
-        "EWA","EWC","EWG","EWU","EWJ","EWI","EWP","EWH","EWS","EWN",
-        "EWD","EWQ","EWL","EWO","EWK","EZA","INDA","INDY","SMIN","EPI",
-        "PIN","INDL","EIDO","EPHE","THD","VNM","IDX","RSX","ERUS","ARGT",
-        "ECH","ILF","BRZU","UBR","UAE","KSA","TUR","EGPT","NGE","AFK",
-        "EMQQ","EMHY","EMLC","EMB","CEMB","PCY",
+        "ASHR","KWEB","CQQQ","YINN","CHIQ","EWZ","EWW","EWY","EWT","EWA",
+        "EWC","EWG","EWU","EWJ","EWI","EWP","EWH","EWS","EWN","EWD",
+        "EWQ","EWL","EWO","EWK","EZA","INDA","INDY","SMIN","EPI","INDL",
+        "EIDO","EPHE","THD","VNM","IDX","ARGT","ECH","ILF","BRZU","UBR",
+        "UAE","KSA","TUR","AFK","EMQQ","EMHY","EMLC","EMB","CEMB","PCY",
     ],
 
     '📊 RUSSELL 2000 — SMALL CAPS USA': [
@@ -426,11 +427,10 @@ UNIVERSO = {
     ],
 
     '🇯🇵 NIKKEI 225 (ADRs disponibles en USA)': [
-        "TM","HMC","SONY","NTT","NTDOY","FUJIY","KYOCY","MUFG","SMFG","MFG",
-        "IX","KB","SHI","FANUY","HTHIY","ISUZY","KDDIY","KYCCF","MARUY","MSBHY",
-        "NIDEC","NIPNF","NPSNY","NSANY","OTSKY","PCRFY","RICOY","SEKEY","SFUN","SGIOY",
-        "SHCAY","SHNNY","SIEGY","SKLTY","SSDOY","SSUNY","STITF","STSFY","SVNDY","TCEHY",
-        "TKHVY","TKOMY","TMSNY","TNABY","TOELY","TRHCY","TRYIY","TTDKY","TWTDY","TYEKF",
+        "TM","HMC","SONY","NTTYY","NTDOY","FUJIY","MUFG","SMFG","MFG","IX",
+        "KB","FANUY","HTHIY","ISUZY","KDDIY","KYCCF","MARUY","NJDCY","NIPNF","NPSNY",
+        "NSANY","OTSKY","RICOY","SEKEY","SGIOY","SHCAY","SIEGY","SKLTY","SSDOY","SVNDY",
+        "TCEHY","TKHVY","TKOMY","TMSNY","TNABY","TRYIY","TTDKY","TYEKF","NMR","TAK",
     ],
 
     '🇨🇳 CHINA — ADRs EN USA': [
@@ -462,7 +462,7 @@ UNIVERSO = {
     '⚡ ETFs USA — ÍNDICES AMPLIOS': [
         "SPY","QQQ","DIA","IWM","VTI","VOO","IVV","RSP","MDY","IJR",
         "VTV","VUG","MTUM","QUAL","VLUE","SIZE","USMV","SPHQ","SPLV","SPHB",
-        "ARKK","ARKQ","ARKW","ARKG","ARKF","ARKX","PRNT","IZRL","ARKB","CTRU",
+        "ARKK","ARKQ","ARKW","ARKG","ARKF","ARKX","PRNT","IZRL","ARKB",
     ],
 
     '⚡ ETFs INTERNACIONALES': [
@@ -474,14 +474,14 @@ UNIVERSO = {
 
     '⚡ ETFs TEMÁTICOS & APALANCADOS': [
         "SMH","SOXX","XBI","TAN","ICLN","PBW","LIT","URA","REMX","COPX",
-        "BOTZ","ROBO","IRBO","AIQ","WCLD","CLOU","BUG","HACK","CIBR","IHAK",
-        "SQQQ","TQQQ","SPXU","UPRO","SPXS","SDOW","UDOW","LABD","LABU","UVXY",
-        "VXX","SVXY","VIXY","UVIX","SVOL","ZIVB","VIXM","VXZ","VIIX","TVIX",
-        "GLD","SLV","IAU","SGOL","PHYS","PSLV","PPLT","PALL","GDX","GDXJ",
-        "SIL","SILJ","NUGT","DUST","JNUG","JDST","RING","GOAU","SGDM","SGDJ",
-        "USO","UNG","BNO","DBO","BOIL","KOLD","UGA","CORN","WEAT","SOYB",
-        "TLT","IEF","SHY","HYG","LQD","JNK","BNDX","EMB","PCY","BWX",
-        "MSTR","COIN","MARA","RIOT","CLSK","HUT","BTBT","CIFR","CORZ","WULF",
+        "BOTZ","ROBO","AIQ","WCLD","CLOU","BUG","HACK","CIBR","IHAK","SQQQ",
+        "TQQQ","SPXU","UPRO","SPXS","SDOW","UDOW","LABD","LABU","UVXY","VXX",
+        "SVXY","VIXY","UVIX","SVOL","VIXM","VXZ","GLD","SLV","IAU","SGOL",
+        "PHYS","PSLV","PPLT","PALL","GDX","GDXJ","SIL","SILJ","NUGT","DUST",
+        "JNUG","JDST","RING","GOAU","SGDM","SGDJ","USO","UNG","BNO","DBO",
+        "BOIL","KOLD","UGA","CORN","WEAT","SOYB","TLT","IEF","SHY","HYG",
+        "LQD","JNK","BNDX","EMB","PCY","BWX","MSTR","COIN","MARA","RIOT",
+        "CLSK","HUT","BTBT","CIFR","CORZ","WULF",
     ],
 
     '🎯 GROWTH & DISRUPTIVAS USA': [
@@ -534,7 +534,7 @@ REGIONES = {
         '🇩🇪 DAX 40 COMPLETO',
         '🇩🇪 MDAX ALEMANIA (Mid Caps)',
         '🇪🇸 IBEX 35 COMPLETO',
-        '🇪🇸 BME GROWTH (Small Caps España)',
+        '🇪🇸 SMALL CAPS ESPAÑA (Continuo + BME Growth)',
         '🇫🇷 CAC 40 COMPLETO',
         '🇫🇷 SBF 120 FRANCIA (Mid Caps)',
         '🇬🇧 FTSE 100 COMPLETO',
